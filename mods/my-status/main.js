@@ -1,7 +1,7 @@
 import { View, div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
 import { spaces, agents, theme, run, window, keys, focused, shared, setShared, layout, updates, appHome, readTextFile, watchFolder, notify, exec, home, openOverlay, closeOverlay } from "herdr";
-import { holders, hoverHeight } from "./caffeinate-lib.js";
+import { holders, hoverHeight, current, scan } from "./caffeinate-lib.js";
 
 // a toward b by f, for #rrggbb colours.
 const mix = (a, b, f) => {
@@ -58,13 +58,18 @@ export default class WorkspaceStatus extends View {
   // under 5 minutes. Off: a dim cup, steaming while an agent works (Claude holds sleep off then).
   // The time left changes once a minute, so one timer waits for that minute, and only while on.
   awake(t, list, cx) {
-    const s = shared("caffeinate");
+    // One caffeinate started elsewhere (Raycast) is found with one ps when the window comes
+    // back to the front, which is where you started it from; no timer.
+    const active = window()?.active;
+    if (active && this.wasActive === false) cx.spawn(() => scan());
+    this.wasActive = active;
+    const s = current();
     const now = Date.now();
-    const on = Boolean(s?.pid) && (!s.until || s.until > now);
+    const on = Boolean(s);
     const left = on && s.until ? Math.ceil((s.until - now) / 60000) : null;
     if (left && !this.tick) this.tick = cx.timer.after(s.until - now - (left - 1) * 60000 + 50, (cx) => {
       this.tick = null;
-      if (shared("caffeinate")?.until <= Date.now()) setShared("caffeinate", null);
+      for (const k of ["caffeinate", "caffeinate.outside"]) if (shared(k)?.until <= Date.now()) setShared(k, null);
       cx.notify();
     });
     const time = left === null ? "∞" : left < 60 ? `${left}m` : `${Math.floor(left / 60)}h${left % 60 ? String(left % 60).padStart(2, "0") : ""}`;
@@ -76,6 +81,7 @@ export default class WorkspaceStatus extends View {
     const hover = async () => {
       if (this.reading || shared("caffeinate.pop") || shared("caffeinate.menu")) return;
       this.reading = true;
+      await scan();
       const rows = await holders().catch(() => []);
       this.reading = false;
       if (!this.overCup || shared("caffeinate.menu")) return;
@@ -117,6 +123,7 @@ export default class WorkspaceStatus extends View {
       const r = await exec("ps", ["-p", String(awake.pid), "-o", "comm="]).catch(() => null);
       if (!r?.stdout.includes("caffeinate")) setShared("caffeinate", null);
     });
+    cx.spawn(() => scan());
     const dir = `${appHome()}/custom`;
     const load = async () => {
       this.checked = ((await readTextFile(`${dir}/checked`)) ?? "").trim();

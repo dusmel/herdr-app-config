@@ -6,7 +6,7 @@
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
 import { theme, shared, setShared, props, closeOverlay } from "herdr";
-import { PRESETS, label, clock, running, start, stop } from "./lib.js";
+import { PRESETS, label, clock, running, current, start, stop } from "./lib.js";
 
 // 41:23, or 1:41:23 past an hour.
 const countdown = (ms) => {
@@ -20,7 +20,7 @@ export default class Caffeinate extends View {
     this.hover = props()?.view === "hover";
     this.handle = cx.focus_handle();
     // Seconds tick only while this popup is open and ours has an end; it closes when the pointer leaves.
-    if (this.hover) { if (running()?.until) cx.timer.every(1000, (cx) => cx.notify()); return; }
+    if (this.hover) { if (current()?.until) cx.timer.every(1000, (cx) => cx.notify()); return; }
     this.screen = shared("caffeinate.screen") ?? true;
     this.handle.focus();
   }
@@ -51,7 +51,7 @@ export default class Caffeinate extends View {
   }
 
   async off() {
-    await stop();
+    await stop(true);
     this.close();
   }
 
@@ -61,15 +61,16 @@ export default class Caffeinate extends View {
 
   renderMenu() {
     const t = theme();
-    const s = running();
+    const s = current();
+    const theirs = s && !running() ? ` · ${s.by}` : "";
     const left = s?.until ? Math.ceil((s.until - Date.now()) / 60000) : null;
-    const current = s && (s.until ? -1 : 4);
+    const chosen = s && !theirs && (s.until ? -1 : 4);
     const pill = (text, i) => div().id(`cf-${i}`).h(26).px(10).flex().items_center().rounded(6).border_1().text_size(12).cursor_pointer()
-      .border_color(i === current ? t.accent : t.border).text_color(i === current ? t.accent : t.foreground)
+      .border_color(i === chosen ? t.accent : t.border).text_color(i === chosen ? t.accent : t.foreground)
       .hover((el) => el.bg(t.hover))
       .on_click(() => this.pick(i))
       .child(text);
-    const names = PRESETS.map((m, i) => (i === 0 && s?.until ? "+30m" : label(m)));
+    const names = PRESETS.map((m, i) => (i === 0 && running()?.until ? "+30m" : label(m)));
     return v_flex().id("caffeinate").track_focus(this.handle).size_full().p(12).gap(12).bg(t.popover).text_size(13).text_color(t.foreground)
       .on_key_down((e, cx) => {
         if (e.key === "escape") return this.close();
@@ -79,7 +80,7 @@ export default class Caffeinate extends View {
       })
       .child(h_flex().gap(8).items_center()
         .child(svg(s ? "mods/caffeinate/cup-hot.svg" : "mods/caffeinate/cup.svg").size(16).text_color(s ? t.accent : t.dim))
-        .child(div().flex_1().child(!s ? "Keep this Mac awake" : left ? `On · ${left} min left` : "On until you turn it off"))
+        .child(div().flex_1().child(!s ? "Keep this Mac awake" : (left ? `On · ${left} min left` : "On until you turn it off") + theirs))
         .when(Boolean(s?.until), (el) => el.child(div().text_size(12).text_color(t.muted).child(`ends ${clock(s.until)}`))))
       .child(h_flex().gap(6).children(names.map(pill)))
       .child(h_flex().id("cf-screen").gap(10).items_center().cursor_pointer().on_click((_e, cx) => this.toggleScreen(cx))
@@ -94,7 +95,7 @@ export default class Caffeinate extends View {
   renderHover() {
     const t = theme();
     const rows = props()?.rows ?? [];
-    const ours = running();
+    const ours = current();
     const row = (r, i) => h_flex().id(`cfh-${i}`).h(20).flex_none().gap(12).items_center()
       .child(div().flex_1().min_w(0).truncate().child(r.who))
       .child(div().w(110).flex_none().text_color(r.ours ? t.accent : t.foreground).child(["screen", "system"].filter((h) => r.holds.includes(h)).join(", ")))
