@@ -17,7 +17,7 @@
     "pane-jump": "alt-tab, held: the 9 most recent panes, previous one selected. Tab and ` move, 1-9 jump, letting go of alt goes. keys.json mod:pane-jump sends those keys to it while open. Reads shared pane.recent written by my-status.",
     "pane-copy": "alt-shift-c: copies the focused terminal id with pbcopy.",
     "lazygit": "ctrl-alt-g: lazygit in a float.",
-    "pane-pick": "cmd-m: WezTerm-style pane select. Letters show in each pane's header (my-pane reads shared pane.pick).",
+    "pane-pick": "cmd-m: WezTerm-style pane select, then zoom. Letters show in each pane's header (my-pane reads shared pane.pick). Unzooms while picking so every letter shows; Esc puts the zoom back.",
     "tab-jump": "cmd-alt-k and cmd-shift-k (both while choosing): tabs of the shown space. Number keys go, / filters.",
     "atlas-chip": "Status-bar chip for the focused agent's atlas repo: doing, done today, docs. Owns the atlas data (shared \"atlas\"). Design: atlas/repos/herdr/herdr-app/atlas-mod/design.html Finds session docs with docs.sh. Commands: atlas-chip.open (cmd-shift-a), atlas-chip.scope.",
     "atlas-pop": "The atlas chip's hover popup: Doing and the top 3 of Next, with start and done. Reads shared \"atlas\".",
