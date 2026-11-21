@@ -11,5 +11,6 @@ export default [
   { title: "Dim space avatars", action: "mod.open:dim-avatars", words: "colors" },
   { title: "Copy pane id", action: "mod.open:pane-copy", words: "terminal clipboard" },
   { title: "Go to pane id…", pick: "pane", words: "terminal jump focus" },
+  { title: "Keep awake (caffeinate)…", action: "mod.open:caffeinate", words: "sleep screen coffee" },
   { title: "Herdr command palette", action: "app.palette", words: "all" },
 ];

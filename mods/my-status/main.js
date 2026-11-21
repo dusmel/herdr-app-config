@@ -1,6 +1,15 @@
 import { View, div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { spaces, agents, theme, run, window, keys, focused, shared, setShared, layout, updates, appHome, readTextFile, watchFolder, notify, exec, home } from "herdr";
+import { spaces, agents, theme, run, window, keys, focused, shared, setShared, layout, updates, appHome, readTextFile, watchFolder, notify, exec, home, openOverlay, closeOverlay } from "herdr";
+import { holders, hoverHeight } from "./caffeinate-lib.js";
+
+// a toward b by f, for #rrggbb colours.
+const mix = (a, b, f) => {
+  const p = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  if (!/^#[0-9a-f]{6}/i.test(a ?? "") || !/^#[0-9a-f]{6}/i.test(b ?? "")) return f < 0.5 ? a : b;
+  const [x, y] = [p(a), p(b)];
+  return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * f).toString(16).padStart(2, "0")).join("");
+};
 
 export default class WorkspaceStatus extends View {
   // The palette key as actually bound, not a hardcoded one; without a
@@ -45,9 +54,69 @@ export default class WorkspaceStatus extends View {
     return null;
   }
 
+  // The keep-awake chip (mods/caffeinate). Ours running: a hot cup and the time left, yellow
+  // under 5 minutes. Off: a dim cup, steaming while an agent works (Claude holds sleep off then).
+  // The time left changes once a minute, so one timer waits for that minute, and only while on.
+  awake(t, list, cx) {
+    const s = shared("caffeinate");
+    const now = Date.now();
+    const on = Boolean(s?.pid) && (!s.until || s.until > now);
+    const left = on && s.until ? Math.ceil((s.until - now) / 60000) : null;
+    if (left && !this.tick) this.tick = cx.timer.after(s.until - now - (left - 1) * 60000 + 50, (cx) => {
+      this.tick = null;
+      if (shared("caffeinate")?.until <= Date.now()) setShared("caffeinate", null);
+      cx.notify();
+    });
+    const time = left === null ? "∞" : left < 60 ? `${left}m` : `${Math.floor(left / 60)}h${left % 60 ? String(left % 60).padStart(2, "0") : ""}`;
+    const tone = left !== null && left <= 5 ? t.ansi3 : t.accent;
+    const icon = on ? "cup-hot" : list.some((a) => a.status === "working") ? "cup-steam" : "cup";
+    const pop = (spec) => (this.cupAt ? openOverlay({ ...spec, kind: "popup", at: { x: this.cupAt.x, y: Math.max(8, this.cupAt.y - spec.height - 4) } }) : null);
+    // Hover: read who holds sleep off first, then open at the rows' exact height. Leaving the
+    // cup closes it unless the pointer reached the popup within 300 ms.
+    const hover = async () => {
+      if (this.reading || shared("caffeinate.pop") || shared("caffeinate.menu")) return;
+      this.reading = true;
+      const rows = await holders().catch(() => []);
+      this.reading = false;
+      if (!this.overCup || shared("caffeinate.menu")) return;
+      setShared("caffeinate.pop", pop({ mod: "caffeinate", props: { view: "hover", rows }, width: 420, height: hoverHeight(rows.length) }));
+    };
+    return h_flex().id("caffeinate").h(18).px(6).gap(5).items_center().rounded(5).border_1().cursor_pointer()
+      .border_color(on ? mix(t.chrome, tone, 0.5) : t.chrome).when(on, (el) => el.bg(mix(t.chrome, tone, 0.14)))
+      .on_mouse_move((e) => { this.cupAt = e.bounds; this.overCup = true; hover(); })
+      .on_hover((over, cx) => {
+        this.overCup = over;
+        if (over) return;
+        cx.timer.after(300, () => {
+          const id = shared("caffeinate.pop");
+          if (this.overCup || !id || shared("caffeinate.in")) return;
+          setShared("caffeinate.pop", null);
+          closeOverlay(id);
+        });
+      })
+      .on_click(() => {
+        const id = shared("caffeinate.pop");
+        if (id) { setShared("caffeinate.pop", null); closeOverlay(id); }
+        const height = on ? 190 : 150;
+        const menu = pop({ mod: "caffeinate", width: 330, height });
+        if (menu) setShared("caffeinate.menu", menu); else run("mod.open", { name: "caffeinate" });
+      })
+      .child(svg(`mods/caffeinate/${icon}.svg`).size(14).text_color(on ? tone : t.dim))
+      .when(on, (el) => el.child(div().text_color(left !== null && left <= 5 ? t.ansi3 : t.foreground).child(time)));
+  }
+
   // A pill here and one toast per version, both opening setup-check.
   // custom/CHECK.md is what the agent follows.
   init(_props, cx) {
+    // Popups don't outlive a restart, and caffeinate -w ends with the app; clear what says otherwise.
+    setShared("caffeinate.pop", null);
+    setShared("caffeinate.menu", null);
+    setShared("caffeinate.in", null);
+    const awake = shared("caffeinate");
+    if (awake?.pid) cx.spawn(async () => {
+      const r = await exec("ps", ["-p", String(awake.pid), "-o", "comm="]).catch(() => null);
+      if (!r?.stdout.includes("caffeinate")) setShared("caffeinate", null);
+    });
     const dir = `${appHome()}/custom`;
     const load = async () => {
       this.checked = ((await readTextFile(`${dir}/checked`)) ?? "").trim();
@@ -62,7 +131,7 @@ export default class WorkspaceStatus extends View {
     cx.spawn(async () => { await load(); for (;;) { await watchFolder(dir); await load(); } });
   }
 
-  render() {
+  render(cx) {
     this.track();
     this.chip();
     const t = theme();
@@ -79,6 +148,8 @@ export default class WorkspaceStatus extends View {
       .child(sep())
       .child(h_flex().gap(6).items_center().child(div().size(6).rounded(3).bg(t.dim)).child(`${list.length} agents`)
         .when(needs > 0, el => el.child(div().text_color(t.blocked).child(`· ${needs} needs you`))))
+      .child(sep())
+      .child(this.awake(t, list, cx))
       .when(Boolean(owed), el => el.child(
         div().id("setup-check").px(8).h(18).flex().items_center().rounded(5).bg(t.accent).text_color(t.chrome).font_semibold()
           .on_click(() => run("mod.open", { name: "setup-check" })).child(owed.pill)))

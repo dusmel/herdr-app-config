@@ -27,6 +27,10 @@ The panel has three views: this Claude session's todos, the repo's, or all of th
 
 The atlas mods need the `atlas` CLI to be logged in (`~/.config/atlas/config.json`), and they show only when the space's folder has an `atlas/` link. Without either, they take no space.
 
+## Keep the Mac awake
+
+A cup after the agents count in the status bar runs `caffeinate`. Click it, or pick "Keep awake (caffeinate)…" in `cmd-alt-p`, for 30 minutes, 1, 2 or 4 hours, or until you turn it off. The screen stays on too unless you untick it. While it runs, the cup shows the time left, yellow under 5 minutes. Hover it for the time left to the second and every process keeping the Mac awake. caffeinate stops when herdr-app quits, and a closed lid still sleeps the Mac.
+
 ## Keys for my own mods
 
 | Key | Mod | Does |
