@@ -31,6 +31,10 @@ The atlas mods need the `atlas` CLI to be logged in (`~/.config/atlas/config.jso
 
 A cup after the agents count in the status bar runs `caffeinate`. Click it, or pick "Keep awake (caffeinate)…" in `cmd-alt-p`, for 30 minutes, 1, 2 or 4 hours, or until you turn it off. The screen stays on too unless you untick it. While it runs, the cup shows the time left, yellow under 5 minutes. Hover it for the time left to the second and every process keeping the Mac awake. caffeinate stops when herdr-app quits, and a closed lid still sleeps the Mac. A `caffeinate` started elsewhere, such as from Raycast, shows on the cup too, and Turn off stops it. Herdr looks for one when its window comes back to the front.
 
+## Agents come back after a restart
+
+After a reboot or a core crash, herdr-core puts a shell back in each pane. When herdr-app starts, `my-status` resumes each agent that was cut off with the session that pane had, so you don't pick from a list: `claude --resume <id>` or `opencode -s <id>`. The pane you're looking at goes first, then the rest one at a time, each after the one before is ready. An agent you quit stays closed: a zsh prompt hook in `~/.zshrc` marks the record done when you're back at a prompt. Claude records its session with an async `SessionStart` hook in `~/.claude/settings.json`, so it doesn't wait for it, and opencode with the plugin `~/.config/opencode/plugins/herdr-resume.js`. Records live in `~/.local/state/herdr-resume/`. codex isn't covered: it isn't installed here.
+
 ## Keys for my own mods
 
 | Key | Mod | Does |

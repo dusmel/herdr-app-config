@@ -2,6 +2,7 @@ import { View, div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
 import { spaces, agents, theme, run, window, keys, focused, shared, setShared, layout, updates, appHome, readTextFile, watchFolder, notify, exec, home, openOverlay, closeOverlay } from "herdr";
 import { holders, hoverHeight, current, scan } from "./caffeinate-lib.js";
+import { resumeLost } from "./resume.js";
 
 // a toward b by f, for #rrggbb colours.
 const mix = (a, b, f) => {
@@ -124,6 +125,10 @@ export default class WorkspaceStatus extends View {
       if (!r?.stdout.includes("caffeinate")) setShared("caffeinate", null);
     });
     cx.spawn(() => scan());
+    // Bring back the Claude sessions a reboot or core crash cut off. Once more in 15 s, in
+    // case the core is still putting shells back; a second pass finds nothing to redo.
+    cx.spawn(() => resumeLost());
+    cx.timer.after(15000, (cx) => cx.spawn(() => resumeLost()));
     const dir = `${appHome()}/custom`;
     const load = async () => {
       this.checked = ((await readTextFile(`${dir}/checked`)) ?? "").trim();
