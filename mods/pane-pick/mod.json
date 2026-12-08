@@ -1,1 +1,1 @@
-{ "place": "none", "title": "Pick a pane", "overlay": { "kind": "popup", "at": "bottom", "offset": 60, "width": 300, "height": 64 } }
+{ "place": "none", "title": "Pick a pane", "overlay": { "kind": "popup", "at": "bottom", "offset": 60, "width": 300, "height": 64 }, "palette": [{"title": "Pick a pane and zoom", "command": "mod.open", "group": "Mine", "words": "zoom select letter", "args": {"name": "pane-pick"}}] }

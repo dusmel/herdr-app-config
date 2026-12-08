@@ -7,7 +7,7 @@
 // tree. Budget: herdr-app/plan.html#budget.
 import { View, div, svg } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { focused, layout, spaces, theme, settings, shared, setShared, run, openOverlay, exec, appHome, nextCommand } from "herdr";
+import { focused, layout, spaces, theme, settings, shared, setShared, run, openOverlay, exec, appHome, nextCommand, window } from "herdr";
 import { repoOf, listTodos, today, cut, sessionOf, sessionList, sessionTodos, getTodo, rankTodos, listGroups, groupTodos, effortGroups, mix, popRows, setScope, byStatus, SCOPES, effortFor, choicesFresh, keepChoices, branchOf } from "./api.js";
 
 const EMPTY = { applies: false };
@@ -20,13 +20,8 @@ export default class AtlasChip extends View {
     this.loading = 0; // start time of the load in flight
     this.finding = false;
     this.bounds = null; // the chip, in window coordinates, for placing the popup
-    cx.timer.every(60000, (cx) => {
-      if (!shared("atlas")?.applies) return;
-      this.load(cx);
-      this.timeline(cx);
-      const d = shared("atlas.docs");
-      if (d?.key === this.key) cx.spawn(() => this.mine(this.key, d.session, d.todos ?? [], false).catch(() => null));
-    });
+    // While the window is hidden the minute passes without a fetch; render catches up once it shows.
+    cx.timer.every(60000, (cx) => { if (window()?.visible === false) this.stale = true; else this.refresh(cx); });
     // atlas-chip.open (cmd-shift-a) and atlas-chip.scope (the next view: session, repo, all).
     cx.spawn(async (cx) => {
       for (;;) {
@@ -36,6 +31,14 @@ export default class AtlasChip extends View {
         else if (c === "scope" && s?.applies) { const i = SCOPES.findIndex(([k]) => k === s.scope); setScope(SCOPES[(i + 1) % SCOPES.length][0]); }
       }
     });
+  }
+
+  refresh(cx) {
+    if (!shared("atlas")?.applies) return;
+    this.load(cx);
+    this.timeline(cx);
+    const d = shared("atlas.docs");
+    if (d?.key === this.key) cx.spawn(() => this.mine(this.key, d.session, d.todos ?? [], false).catch(() => null));
   }
 
   // Cheap, every render: has the focused agent or its folder changed?
@@ -244,6 +247,7 @@ export default class AtlasChip extends View {
   }
 
   render(cx) {
+    if (this.stale && window()?.visible !== false) { this.stale = false; this.refresh(cx); }
     this.check(cx);
     const t = theme();
     const s = shared("atlas") ?? EMPTY;

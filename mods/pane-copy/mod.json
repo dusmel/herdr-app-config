@@ -1,1 +1,1 @@
-{ "place": "none", "title": "Copy pane id", "overlay": { "kind": "popup", "width": 2, "height": 2 } }
+{ "place": "none", "title": "Copy pane id", "overlay": { "kind": "popup", "width": 2, "height": 2 }, "palette": [{"title": "Copy pane id", "command": "mod.open", "group": "Mine", "words": "terminal address clipboard", "args": {"name": "pane-copy"}}] }

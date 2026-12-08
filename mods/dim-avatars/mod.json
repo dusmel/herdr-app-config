@@ -1,1 +1,1 @@
-{ "place": "none", "title": "Dim space avatars", "overlay": { "kind": "popup", "width": 2, "height": 2 } }
+{ "place": "none", "title": "Dim space avatars", "overlay": { "kind": "popup", "width": 2, "height": 2 }, "palette": [{"title": "Dim space avatars", "command": "mod.open", "group": "Mine", "words": "colors", "args": {"name": "dim-avatars"}}] }

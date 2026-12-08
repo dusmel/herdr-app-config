@@ -1,1 +1,1 @@
-{ "place": "none", "title": "Atlas chip" }
+{ "place": "none", "title": "Atlas chip", "palette": [{"title": "Atlas panel", "command": "atlas-chip.open", "group": "Mine", "words": "todos docs timeline"}] }

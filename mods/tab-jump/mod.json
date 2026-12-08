@@ -1,1 +1,1 @@
-{ "place": "none", "title": "Tabs", "overlay": { "kind": "popup", "at": "top", "offset": 140, "width": 420 } }
+{ "place": "none", "title": "Tabs", "overlay": { "kind": "popup", "at": "top", "offset": 140, "width": 420 }, "palette": [{"title": "Jump to tab", "command": "mod.open", "group": "Mine", "words": "switch tabs", "args": {"name": "tab-jump"}}] }
