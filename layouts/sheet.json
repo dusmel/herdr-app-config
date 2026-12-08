@@ -323,7 +323,7 @@
           ],
           "id": "tabs-row",
           "size": {
-            "px": 46
+            "px": 40
           },
           "type": "row"
         },

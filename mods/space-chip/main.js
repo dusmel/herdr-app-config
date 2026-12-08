@@ -2,7 +2,7 @@
 // block only while the sidebar is hidden; the avatar matches the sidebar's.
 import { View, div } from "gpui-kit";
 import { h_flex } from "gpui-base";
-import { spaces, theme, shared, run, props, layoutOptions } from "herdr";
+import { spaces, theme, shared, run, props, layoutOptions, layout } from "herdr";
 
 // Copied from the spaces mod: how a stored colour name looks on an avatar.
 const MARK = { ansi6: "#22a99a", ansi3: "#e3814f", ansi4: "#5b8def", ansi5: "#8b7cf6", ansi2: "#3fae6a", ansi1: "#d9649a" };
@@ -19,6 +19,8 @@ const soften = (hex, under, keep = 0.72) => "#" + [1, 3, 5].map(i => {
   return Math.round(b + (a - b) * keep).toString(16).padStart(2, "0");
 }).join("");
 
+const find = (n, id) => !n ? null : n.id === id ? n : (n.children ?? []).reduce((hit, c) => hit ?? find(c, id), null);
+
 export default class SpaceChip extends View {
   render() {
     const t = theme();
@@ -33,10 +35,11 @@ export default class SpaceChip extends View {
     // The block is as wide as the name needs, within reason.
     const px = Math.min(240, 70 + [...s.name].length * 9);
     if (this.px !== px) { this.px = px; run("layout.resize", { id: "space-chip", px }); }
-    // props.flat: the sheet layout's tab strip has no bottom line to continue, and its tabs sit in
-    // the bottom 35px of the 46px row, so the chip drops 11px to share their centre line.
+    // props.flat: the sheet layout's tab strip has no bottom line to continue, and sheet-tabs puts its
+    // tabs in the bottom 35px of the row, so the chip drops by the rest to share their centre line.
+    const row = find(layout(), "tabs-row")?.size?.px ?? 46;
     return h_flex().size_full().pl(12).pr(8).gap(8).items_center().bg(t.chrome)
-      .when(Boolean(props()?.flat), el => el.pt(11)).when(!props()?.flat, el => el.border_b(1).border_color(t.border))
+      .when(Boolean(props()?.flat), el => el.pt(Math.max(0, row - 35))).when(!props()?.flat, el => el.border_b(1).border_color(t.border))
       .child(plain ? div().size(10).flex_none().rounded(3).bg(fill)
         : h_flex().size(20).flex_none().rounded(5).bg(fill).items_center().justify_center()
           .text_size(11).font_bold().text_color("#ffffff").child([...s.name][0]?.toUpperCase() ?? "?"))
