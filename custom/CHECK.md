@@ -27,7 +27,7 @@ For each one marked STOCK CHANGED:
 1. Read `tools/reclone upstream NAME` (their change) and `tools/reclone diff NAME` (ours).
 2. Run `tools/reclone merge NAME`. It writes our edits onto today's stock in `custom/merged/NAME`.
 3. Resolve any conflict by intent: the manifest says what our change is for. Prefer their new code and re-express our change in it.
-4. Copy the merged files over `mods/NAME` (or `layouts/mine.json`), run `herdr-app check mods/NAME`, and read `herdr-app status` for errors.
+4. Copy the merged files over `mods/NAME` (or `layouts/sheet.json` for `layout:sheet`), run `herdr-app check mods/NAME`, and read `herdr-app status` for errors.
 5. Look at it: `tools/live-shot FILE` and read the PNG. If live-shot refuses, the window is hidden; ask the person to bring it forward.
 6. `tools/reclone record NAME` once it works.
 
@@ -45,6 +45,6 @@ For each copy and own mod, ask whether the update now does it natively or offers
 
 ## 5. Report and finish
 
-- If anything changed or you have ideas, write `herdr-app/update-<version>.md` in `~/.config/herdr/atlas/` with the `html-docs` skill (then `technical-writing` and `unslop`), and publish it. Sections: what the update changed for us, what you redid, what you checked by eye, ideas to rethink.
+- If anything changed or you have ideas, write `herdr-app/update-<version>.md` in `~/.config/herdr/atlas/` with the `html-docs` skill (then `technical-writing` and `unslop`), and publish it. Sections: what the update changed for us, what you redid, what you checked by eye, ideas to rethink. Write for the person, not for this file: say "Herdr's version" rather than "stock", call layouts by their titles (Sheet, Mine), and describe a release note's change in plain words rather than quoting it ("when there are more tabs than fit", not "overflowing tabs").
 - Run `tools/reclone done`. It clears the status-bar pill.
 - Tell the person in this tab, in a few lines: what you redid, what needs their decision, and the doc link.

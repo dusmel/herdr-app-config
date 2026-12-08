@@ -1,4 +1,6 @@
 {
+  "id": "root",
+  "title": "Mine (old look)",
   "background": "canvas",
   "children": [
     {
@@ -124,6 +126,7 @@
                     "reveal": "always"
                   },
                   "lone": true,
+                  "veil": 0.15,
                   "radius": 10
                 },
                 "tab": "active"
@@ -212,15 +215,10 @@
       "type": "column"
     }
   ],
-  "cloned_from": {
-    "name": "main",
-    "version": "0.1.16"
-  },
   "divider": {
     "color": "border",
     "width": 1
   },
-  "id": "root",
   "terminal_padding": [
     14,
     12

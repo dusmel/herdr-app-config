@@ -8,11 +8,12 @@ My setup for [Herdr](https://herdr.dev), the desktop app that runs coding agents
 
 | Path | What it holds |
 |---|---|
-| `layouts/mine.json` | The window I use: our own tab bar, pane header and status bar, a right panel with Files, Changes and Atlas pages, and the window buttons moved off screen |
-| `layouts/zen.json` | The same layout with the sidebar, tab bar and panel hidden |
+| `layouts/sheet.json` | The window I use since 0.1.21: Herdr's Sheet layout with our sidebar and pane header copies, the space name beside the tabs, a status bar, a right panel with Files, Changes and Atlas pages, and the window buttons moved off screen |
+| `layouts/mine.json` | The look from before 0.1.21, kept as the way back (`cmd-shift-l`) |
+| `layouts/zen.json` | Mine with the sidebar, tab bar and panel hidden |
 | `keys.json`, `settings.json` | Key bindings, font, theme and zoom |
 | `themes/` | Catppuccin, Atom One Dark and Win98 colours |
-| `mods/` | Herdr's stock mods, my copies of four of them (`my-*`), and my own mods |
+| `mods/` | Herdr's stock mods, my copies of six of them (`my-*`), and my own mods |
 | `custom/` | What an update needs: `manifest.json` says why each copy and own mod exists, and `CHECK.md` is the playbook for merging a new release into the copies |
 | `tools/` | `live-shot` (a screenshot that is known to be current), `reclone` (keeps the copies in step with updates), `herdr-onscreen` (tells `live-shot` whether the window is drawing) |
 | `migrate/` | The scripts that moved my spaces and running Claude sessions over from the herdr TUI |

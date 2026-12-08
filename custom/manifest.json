@@ -1,17 +1,19 @@
 {
   "copies": {
-    "my-chrome": "Sidebar header. Keeps the 76px traffic-light gap only while mine.json keeps the window buttons on screen.",
-    "my-status": "Status bar. Records the last 50 focused panes for pane-jump (alt-tab), and shows the space chip while the sidebar is hidden. Also shows the update-check pill, and the keep-awake chip after the agents count (mods/caffeinate). A 'manual' link opens herdr-app/manual.html in atlas.",
-    "my-tabs": "Tab bar. A zoomed tab shows an accent expand icon instead of a trailing Z.",
-    "my-pane": "Pane header. A zoomed pane shows 'N hidden' with an expand icon on the right. Also shows the pane's letter while cmd-m picks.",
-    "layout:mine": "The window. Uses the copies above, puts space-chip left of the tabs, moves the traffic lights off screen."
+    "my-chrome": "Sidebar header. Keeps the 76px traffic-light gap only while mine.json keeps the window buttons on screen. Used only by mine (the old look).",
+    "my-status": "Status bar. Records the last 50 focused panes for pane-jump (alt-tab), and shows the space chip while the sidebar is hidden. Also shows the update-check pill, and the keep-awake chip after the agents count (mods/caffeinate). A 'manual' link opens herdr-app/manual.html in atlas. Used by both mine and sheet (stock sheet has no status row).",
+    "my-tabs": "Tab bar. A zoomed tab shows an accent expand icon instead of a trailing Z. Used only by mine (the old look).",
+    "my-pane": "Pane header. A zoomed pane shows 'N hidden' with an expand icon on the right. Also shows the pane's letter while cmd-m picks. Used only by mine (the old look).",
+    "my-side": "Sheet sidebar (sheet-side). Keeps the search field in the top row while our layout parks the window buttons off screen. Also reads dim-avatars' '#rrggbbaa' space colours (stock accepts only '#rrggbb' and shows every space cyan). A colour emoji in a space's name sets a softened colour (table shared with space-chip).",
+    "my-sheet-pane": "Sheet pane header (sheet-pane). Shows the pane's letter while cmd-m picks. Stock already shows 'Zoomed · N panes'. A zoomed pane's header gets a teal wash (14% accent), since the frame can't give zoomed panes their own border colour.",
+    "layout:sheet": "The window since 0.1.21: Herdr's main (the Sheet look) with my-side, my-sheet-pane, space-chip left of the tabs, atlas-panel in the right panel, a status row (my-status + atlas-chip), window buttons off screen. Root colors.chrome is Catppuccin crust #11111b, since our theme's chrome equals its background and hid the active tab. focus_lone: true keeps the accent border on a lone or zoomed pane."
   },
   "own": {
-    "space-chip": "Shown space's avatar and name left of the tabs while the sidebar is hidden.",
-    "setup-check": "Opens a Claude tab that runs custom/CHECK.md. Opened from the status-bar pill or the update toast.",
+    "space-chip": "Shown space's avatar and name left of the tabs while the sidebar is hidden. A colour emoji in the name sets the avatar colour, as in my-side. props.flat (sheet) drops it 11px onto the tabs' centre line.",
+    "setup-check": "Runs custom/CHECK.md in one tracked Claude conversation (shared setup-check.session): sends to an open 'setup check' tab in any space, resumes there if Claude exited, or resumes in a new configs tab. Opened from the status-bar pill or the update toast.",
     "go-space-1..9": "alt-N / ctrl-N: Nth space that is not a worktree.",
     "space-jump": "cmd-k: spaces switcher.",
-    "zen": "ctrl-alt-enter: zen layout.",
+    "zen": "ctrl-alt-enter: zen layout. Remembers the layout it came from (shared zen.from) and goes back to it.",
     "dim-avatars": "Dims space avatars.",
     "commands": "cmd-alt-p: command list.",
     "pane-jump": "alt-tab, held: the 9 most recent panes, previous one selected. Tab and ` move, 1-9 jump, letting go of alt goes. keys.json mod:pane-jump sends those keys to it while open. Reads shared pane.recent written by my-status.",
@@ -19,10 +21,12 @@
     "lazygit": "ctrl-alt-g: lazygit in a float.",
     "pane-pick": "cmd-m: WezTerm-style pane select, then zoom. Letters show in each pane's header (my-pane reads shared pane.pick). Unzooms while picking so every letter shows; Esc puts the zoom back.",
     "tab-jump": "cmd-alt-k and cmd-shift-k (both while choosing): tabs of the shown space. Number keys go, / filters.",
-    "atlas-chip": "Status-bar chip for the focused agent's atlas repo: doing, done today, docs. Owns the atlas data (shared \"atlas\"). Design: atlas/repos/herdr/herdr-app/atlas-mod/design.html Finds session docs with docs.sh. Commands: atlas-chip.open (cmd-shift-a), atlas-chip.scope.",
+    "atlas-chip": "Status-bar chip for the focused agent's atlas repo: doing, done today, docs. Owns the atlas data (shared \"atlas\"). Design: atlas/repos/herdr/herdr-app/atlas-mod/design.html Finds session docs with docs.sh. Commands: atlas-chip.open (cmd-shift-a), atlas-chip.scope. Skips its minute refresh while the window is hidden and catches up on the next render.",
     "atlas-pop": "The atlas chip's hover popup: Doing and the top 3 of Next, with start and done. Reads shared \"atlas\".",
     "atlas-panel": "The atlas page of the right panel (child of panel-body): timeline of Doing, Next, Done (20 a page) and this session's docs. cmd-shift-a runs atlas-chip.open.",
-    "caffeinate": "Keeps the Mac awake: caffeinate -i (-d for the screen) -t, -w on herdr-app. Its preset menu opens from the status-bar cup or the palette; props.view \"hover\" lists who holds sleep off (pmset, once per open). State in shared \"caffeinate\" {pid, until, screen}. lib.js is copied to my-status/caffeinate-lib.js, since a mod can't import outside its folder: change both."
+    "caffeinate": "Keeps the Mac awake: caffeinate -i (-d for the screen) -t, -w on herdr-app. Its preset menu opens from the status-bar cup or the palette; props.view \"hover\" lists who holds sleep off (pmset, once per open). State in shared \"caffeinate\" {pid, until, screen}. lib.js is copied to my-status/caffeinate-lib.js, since a mod can't import outside its folder: change both.",
+    "layout:mine": "The old look (0.1.16 main), kept as a fallback: layout.switch {name: mine}, or 'Layout: mine' in the palette. Not tracked against stock any more. zen.json is a copy of it."
   },
-  "keys": "keys.json is ours, so new default bindings from an update don't arrive by themselves. Compare against AGENTS.md's key section and herdr-app commands."
+  "keys": "keys.json is ours, so new default bindings from an update don't arrive by themselves. Compare against AGENTS.md's key section and herdr-app commands.",
+  "palette": "Own mods opened by a key also list in the palette under 'Mine' (\"palette\" in their mod.json)."
 }

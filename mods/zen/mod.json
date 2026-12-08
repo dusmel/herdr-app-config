@@ -1,1 +1,1 @@
-{ "place": "none", "title": "Zen", "overlay": { "kind": "popup", "width": 2, "height": 2 } }
+{ "place": "none", "title": "Zen", "overlay": { "kind": "popup", "width": 2, "height": 2 }, "palette": [{"title": "Zen layout", "command": "mod.open", "group": "Mine", "words": "focus distraction", "args": {"name": "zen"}}] }

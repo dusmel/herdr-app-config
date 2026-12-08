@@ -3,11 +3,20 @@
   "sounds": {
     "enabled": true
   },
+  "font": "GeistMono Nerd Font Mono",
+  "font_size": 14,
+  "font_ligatures": true,
+  "terminal_line_height": 1,
+  "terminal_cell_width": 1,
+  "terminal_scroll_speed": 1,
+  "ui_font": "PT Mono",
   "minimum_contrast": 1,
   "appearance": "dark",
   "theme": "catppuccin",
-  "ui_font": "PT Mono",
-  "font_size": 14,
-  "font": "GeistMono Nerd Font Mono",
-  "font_ligatures": true
+  "layouts": {
+    "sheet": {
+      "space_marks": "color",
+      "pane_gaps": "8"
+    }
+  }
 }
