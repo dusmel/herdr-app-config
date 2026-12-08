@@ -30,3 +30,12 @@ Keep the app light. A mod must not start a process on a timer, must do nothing w
 ## Updates
 
 `custom/CHECK.md` is the update playbook. The status-bar pill starts it before a restart (from release notes) and after one (merges the copies).
+Quitting the app while an update waits installs it on the next open, so quit only after that check.
+
+## Another machine
+
+Cloning this repo is not enough: `.gitignore` leaves out state herdr-app writes. Also copy
+`layouts/.state/` (layout clicks) and, from `shared.json`, `layout`, `workspace.panels` and
+`frame.welcomed`. Without them the clone opens the stock `main` layout, with no space chip
+and no status bar. Everything else in `shared.json` and `data/` is tied to this machine's
+space and terminal ids. Write `shared.json` while the app is quit.

@@ -58,9 +58,14 @@ def pane_entry(p, agents):
     info = herdr("pane", "process-info", "--pane", p["pane_id"])["process_info"]
     procs = info["foreground_processes"]
     entry = {"tui_pane": p["pane_id"], "folder": p.get("foreground_cwd") or p["cwd"], "kind": "shell", "skip": False}
-    session = (agents.get(p["pane_id"], {}).get("agent_session") or {}).get("value")
+    agent = agents.get(p["pane_id"], {})
+    session = (agent.get("agent_session") or {}).get("value")
     if session:
         entry.update(kind="agent", session=session, title=p.get("terminal_title_stripped", ""))
+        if agent.get("agent") == "opencode":
+            # Keep the flags it was started with, such as --auto.
+            line = next((q["cmdline"] for q in procs if session in (q["cmdline"] or "")), None)
+            entry.update(resume=line or f"opencode --session {shlex.quote(session)}")
     elif procs and info["foreground_process_group_id"] != info["shell_pid"]:
         # The group leader is the command that was typed; the rest are its children.
         leader = next((q for q in procs if q["pid"] == info["foreground_process_group_id"]), procs[0])
@@ -74,6 +79,7 @@ def pane_entry(p, agents):
 def dry_run():
     OUT.mkdir(exist_ok=True)
     agents = {a["pane_id"]: a for a in herdr("agent", "list")["agents"]}
+    seen = set()
     for w in herdr("workspace", "list")["workspaces"]:
         panes = herdr("pane", "list", "--workspace", w["workspace_id"])["panes"]
         tabs = []
@@ -97,6 +103,9 @@ def dry_run():
             "tabs": tabs,
         }
         slug = re.sub(r"[^a-z0-9]+", "-", w["label"].lower()).strip("-") or w["workspace_id"]
+        # Two spaces can share a label; number the later ones so neither file is overwritten.
+        slug = next(f"{slug}-{n}" if n else slug for n in range(len(seen) + 1) if (f"{slug}-{n}" if n else slug) not in seen)
+        seen.add(slug)
         (OUT / f"{slug}.json").write_text(json.dumps(space, indent=2, ensure_ascii=False) + "\n")
         kinds = [e["kind"] for t in tabs for e in t["panes"].values()]
         print(f"{'skip ' if space['skip'] else '     '}{slug}.json  {len(tabs)} tabs, "
@@ -105,11 +114,16 @@ def dry_run():
 
 # --- apply -------------------------------------------------------------------
 
+def resume(e):
+    """The command that resumes an agent pane. Entries without one are Claude."""
+    return e.get("resume") or f"claude --resume {shlex.quote(e['session'])}"
+
+
 def argv_of(e):
     """None means a plain shell. Programs run through a login shell, so PATH and
     nvm match a normal terminal, and a shell stays when they exit."""
     if e["kind"] == "agent":
-        cmd = f"claude --resume {shlex.quote(e['session'])}"
+        cmd = resume(e)
     elif e["kind"] == "server":
         cmd = f"python3 {shlex.quote(str(MIRROR))} {shlex.quote(e['tui_pane'])}"
     else:
@@ -168,7 +182,7 @@ def reuse(space_id, tab_name, e):
     # clear: the old shell's screen holds prompts redrawn at every past window size.
     cmd = f"cd -- {shlex.quote(e['folder'])} && clear"
     if e["kind"] == "agent":
-        cmd += f" && claude --resume {shlex.quote(e['session'])}"
+        cmd += f" && {resume(e)}"
     elif e["kind"] == "server":
         cmd += f" && python3 {shlex.quote(str(MIRROR))} {shlex.quote(e['tui_pane'])}"
     run(["hc", "send", "--json", terms[0]["terminal"], cmd])
