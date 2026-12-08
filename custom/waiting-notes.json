@@ -1,211 +1,419 @@
 {
-  "installed": "0.1.14",
-  "waiting": "0.1.15",
+  "installed": "0.1.16",
+  "waiting": "0.1.21",
   "notes": [
     {
-      "version": "0.1.15",
-      "date": "2026-11-10",
+      "version": "0.1.21",
+      "date": "2026-12-08",
       "items": [
         {
-          "headline": "Terminal rows are as tall as in Ghostty.",
-          "detail": "Herdr used to add about 15% extra space to every line, so the same font looked looser than in other terminals. Rows are now sized from the font itself, at every zoom and font size, and more lines fit on screen. (#66)",
-          "fixed": false,
-          "media": []
-        },
-        {
-          "headline": "A layout can choose the mod that shows notifications:",
-          "detail": "`\"toast\": \"<mod>\"` in the layout. The shipped toast is unchanged. (#364, thanks @ngotchac)",
+          "headline": "Overflowing tabs show hidden-tab counts instead of a scrollbar.",
+          "detail": "Click the count on either side to jump straight to hidden tabs.",
           "fixed": false,
           "media": []
         },
         {
           "headline": "",
-          "detail": "Mods can scroll a normal scroll area to one of its children: `ScrollHandle.new()`, `.track_scroll(handle)` and `handle.scroll_to_item(index)`.",
+          "detail": "Choose how Herdr updates in Settings › Updates (Automatic, Notify only, or Off), or turn off self-updates with HERDR_APP_NO_UPDATE=1. On macOS, Finder/Dock and Homebrew cask installs can set \"updates\": \"off\" in settings.json. (#207)",
           "fixed": false,
           "media": []
         },
         {
-          "headline": "",
-          "detail": "Mods: `knownAgents()` now rejects when the check itself fails, instead of reporting every agent as not installed.",
-          "fixed": false,
-          "media": []
-        },
-        {
-          "headline": "On macOS, files and screenshots can be dragged into a terminal.",
-          "detail": "Dropping a file from Finder works right after typing, and the floating screenshot thumbnail (Cmd+Shift+4) attaches to Claude Code and other programs. (#654, #709, thanks @EliaTogni and @rqres)",
+          "headline": "Scrolling and typing no longer freeze on macOS",
+          "detail": "when terminals or mods draw rapidly. (#1755, thanks @hugompham)",
           "fixed": true,
           "media": []
         },
         {
-          "headline": "On macOS, the + menu no longer shows every agent as \"not installed\" right after login or a restart,",
-          "detail": "and `herdr-app check` works then too. When Herdr can't check, it says so instead of calling agents missing.",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "On macOS, reopen older terminals once.",
-          "detail": "Terminals opened before herdr-core 0.1.20 can still end when Herdr quits, and this update quits Herdr once. Once herdr-core is 0.1.20 or newer (Settings > Updates shows it), close and reopen those terminals, or restart your Mac, and they are safe from then on.",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "On Linux, Herdr opens on a fresh Ubuntu 26.04 or Fedora 45.",
-          "detail": "It no longer needs the X11 keyboard library on Wayland. (#839)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "A terminal printing a lot of output no longer freezes the whole window.",
-          "detail": "(#748)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "An agent you come back to leaves \"done\"",
-          "detail": "in the agents list.",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "With many tabs, the tab bar scrolls to the active tab. (#802)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "Coming back to a terminal that another device (your phone) resized takes its size back when you click it or switch to its tab or space, not only when you type.",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "The Spaces sidebar groups worktrees right away in large repositories (seconds before).",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "The Open worktree dialog takes the keyboard after a slow first load. (#798, thanks @ilstar)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "Creating a worktree on this machine while a terminal on another machine is focused no longer fails and leaves the space out of the sidebar.",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "Playing a GIF or other animated image in a terminal uses far less memory, and gives it back when the image leaves the screen. (#560)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "Settings: the font list stays inside the window, and Add machine shows login instructions you can copy.",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "Layout terminal blocks stay in place when the connection to their terminal drops. (#761)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "Dragging a block that is squeezed very small no longer crashes Herdr.",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "On Windows, clicking into an ssh or tmux terminal no longer sends a stray drag that changes its selection. (#759)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "Ctrl and Alt held during a mouse click or scroll, and Shift during a scroll, reach programs that track the mouse. Shift+click still selects text.",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "The picker's earlier rows can be reached with the keyboard.",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "The wide CJK space (U+3000) is drawn when the font has a glyph for it. (#777)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "A sub-agent on another machine shows under its parent in the agents list.",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "A bottom pane header draws its divider above the header. (#712, thanks @Zihao-Qi)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "An agent's spinner after a title prefix no longer shows in its name. (#626, thanks @namastex888)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "An agent title that is a folder no longer replaces the tab's name. (#740, thanks @chasereyn)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "Clicking the \"Esc\" hint in a dialog closes it. (#690, thanks @VinhLe1410)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "Mod icons load when the mod folder is a link. (#427, thanks @ngotchac)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "The Changes diff keeps tab indentation. (#366, thanks @sundarshahi)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "From this version on, Herdr keeps space and tab details that a newer Herdr saved on the same machine, and saved files keep their permissions. (#729, #722, thanks @abhijit-s)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "On Windows, updates apply when Herdr was started from its install folder, file links with encoded characters open, and Add machine lists every host from a wildcard `Include`. (#673, #663, #672, thanks @sundarshahi)",
-          "fixed": true,
-          "media": []
-        },
-        {
-          "headline": "",
-          "detail": "On KDE Plasma, the Herdr icon shows right after install. (#703, thanks @okurmustafa)",
+          "headline": "Mouse wheel and trackpad scrolling stay smooth",
+          "detail": "in busy full-screen programs.",
           "fixed": true,
           "media": []
         }
       ],
       "spotlight": false
+    },
+    {
+      "version": "0.1.20",
+      "date": "2026-12-03",
+      "items": [
+        {
+          "headline": "Tab bars and key bars at the edge of full-screen programs no longer look twice as tall.",
+          "detail": "OpenCode, htop, Vim and man showed their colors stretched into the space around the terminal.",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "On Windows with WSL, opening a worktree is faster, shows the real error when something goes wrong, and no longer runs commands in the wrong folder when a space's folder is gone.",
+          "fixed": true,
+          "media": []
+        }
+      ],
+      "spotlight": false
+    },
+    {
+      "version": "0.1.19",
+      "date": "2026-12-03",
+      "items": [
+        {
+          "headline": "A new look for the Herdr layout.",
+          "detail": "Tab, header and program are one surface, and its color follows the program you run. Pane headers show the folder and branch, and full-screen apps go edge to edge. The status row is gone; agent counts sit in the Agents heading.",
+          "fixed": false,
+          "media": [
+            {
+              "path": "update-notes-media/e2d106ddbe9f5f70c66622b0dd49f08339626467f2e6ad839340187e7e9d3f85",
+              "width": 960,
+              "height": 488
+            }
+          ]
+        },
+        {
+          "headline": "Spaces keep their color dots, or show letters.",
+          "detail": "Switch in Settings › Look › Space marks.",
+          "fixed": false,
+          "media": [
+            {
+              "path": "update-notes-media/7a1d38c473889203c251c6ec7f5a71da7a0a8588c01033e8b1e84bac913c2faa",
+              "width": 960,
+              "height": 290
+            }
+          ]
+        },
+        {
+          "headline": "Run your terminals in WSL.",
+          "detail": "Pick a distro under Settings › Machines and restart. Your terminals, agents and files live on Linux, and Herdr stays a Windows app. (#872, thanks @hayatosc)",
+          "fixed": false,
+          "media": [
+            {
+              "path": "update-notes-media/67dd0d898f1f17c19aade014939aaa0a5504ba0f02718cf4ea9dcf4f01d9d980",
+              "width": 840,
+              "height": 473
+            }
+          ]
+        },
+        {
+          "headline": "",
+          "detail": "Hebrew and Arabic read in the right order in terminals when you set terminal_rtl to true in settings.json. (#1199, thanks @barnuri)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Settings › Look also sets pane gaps, what the sidebar button does (fold to a rail or hide), and whether an agent's helpers start folded.",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "For layout and mod authors.",
+          "detail": "Layouts can declare their own options in Settings › Look, round corners and pane frames, and embed a bare Files or Changes. Mods can read terminal rows, select exact ranges, send keys and see when an agent's state changed.",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "Agent tabs follow the program that's running,",
+          "detail": "and go back to the shell's name when it exits. (#1447, thanks @yurii-merker)",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Two Herdr windows on the same machine arrange new terminals the same way.",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "If your settings file can't be saved, Setup still uses the herdr-core you picked and leaves the file as it was.",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Full-screen programs fill the pane's edges, and short highlights stay out of the padding.",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Kitty images honor their placement offsets and stacking.",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Terminal search results stay on one line, narrow windows keep the tab and window controls visible, and clicking a button dismisses its tooltip.",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Dim text is easier to read in light themes, and shortcut labels look the same everywhere.",
+          "fixed": true,
+          "media": []
+        }
+      ],
+      "spotlight": true
+    },
+    {
+      "version": "0.1.18",
+      "date": "2026-11-24",
+      "items": [
+        {
+          "headline": "Shift+click extends a terminal selection,",
+          "detail": "like in other terminals. (#1409, thanks @nathankim0)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "Fade the panes you're not in.",
+          "detail": "A layout sets how much with veil on its pane frame. (#701, thanks @jaklimoff)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "Bold text can have its own weight:",
+          "detail": "font_weight_bold in settings.json or a layout. (#1186, thanks @Rinai-R)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "Jump to an agent by its place in the list",
+          "detail": "with agent.select. (#1176, thanks @martintrifunov)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Agents read your own notes in AGENTS.local.md in your Herdr folder, and Herdr never overwrites that file. (#1090, thanks @darkwebber)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "For mod authors, a lot more to build with:",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Add entries to the command palette. (#1354, thanks @Mharlin)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Open the system file picker with pickFiles. (#1385, thanks @Srv-02)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Read and highlight what someone selects in a text view, and pause work while the window is hidden. (#1265, #1320, thanks @bkegley and @melnychuk)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Read where a list is scrolled, follow a drag outside its element, and handle the mouse's back and forward buttons. (#971, #523, #1142, thanks @jaklimoff, @bborn and @davonium)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Editors: switch soft wrap, set the tab width, color Markdown, and give back focus with blur(). (#1077, #1256, #1316, #1257, thanks @JinJieBeWater, @chasereyn and @Ituking)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Show HTML inside Markdown as plain text, get line and column for clicked file links, and color dividers on hover. (#1073, #1237, #1041, thanks @aetoskevin, @barnuri and @jlopezlira)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "Closing a tab no longer ends agents started with --outlive-parent,",
+          "detail": "or the spaces showing them.",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "Files and Changes use far less CPU on big repositories.",
+          "detail": "They share one git scan, slow down when scans are expensive, and stop while the window isn't focused.",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "Remove worktree stops the space's programs before it deletes the folder,",
+          "detail": "so running dev servers can't leave a half-deleted checkout behind. (#1430)",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "The Files panel opens files on remote Windows machines again.",
+          "detail": "0.1.17 showed every file as unavailable when Git was installed there.",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "Starting Herdr from a terminal with herdr-app & no longer freezes it.",
+          "detail": "(#1291, #1295, thanks @archit15singh)",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "On WSL and other desktops without a primary selection, middle-click pastes the clipboard again.",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "A zoomed tab unzooms when it's back to one pane. (#1424, thanks @jaklimoff)",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Ctrl/Cmd-clicking a file link with a line range or a #L anchor opens the file. (#1422, thanks @Ituking)",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "A space name that starts with an emoji shows the whole emoji as its avatar, skin tones and flags included. (#1394, thanks @Srv-02)",
+          "fixed": true,
+          "media": []
+        }
+      ],
+      "spotlight": false
+    },
+    {
+      "version": "0.1.17",
+      "date": "2026-11-22",
+      "items": [
+        {
+          "headline": "Choose what a Ctrl/Cmd-click does.",
+          "detail": "A mod can take over clicks on links and file paths in your terminals. Open localhost links through your SSH tunnel, jump to file.rs:42 in the Neovim you already have open, or show a screenshot in a pane. Ask your agent to write one for you. (#228, #1203)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "Resize panes from the keyboard.",
+          "detail": "Add pane.resize to keys.json, for example on Ctrl+Alt+arrows. (#1087, thanks @darkwebber)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "Name your panes.",
+          "detail": "Rename is at the top of the pane menu. (#1086, #1160, thanks @darkwebber and @abhijit-s)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Cursor and VS Code remote links open when you Ctrl/Cmd-click them. (#998, thanks @martintrifunov)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "The file preview and the Changes diff use your terminal font size. (#648, thanks @carun)",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "For mod authors: a layout turns link mods on with link_handlers, scripts can name panes with pane.rename, and copies of a mod with the same props now share localStorage.",
+          "fixed": false,
+          "media": []
+        },
+        {
+          "headline": "A mod or layout with a dot, colon or emoji in its name no longer crashes Herdr.",
+          "detail": "Before, it crashed every time that mod or layout opened, startup included.",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "Remove worktree checks before it closes anything.",
+          "detail": "It refuses a main checkout and tells you when a worktree is locked.",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "The Changes panel keeps up when you switch spaces,",
+          "detail": "even if the last repository was slow or a file preview got stuck. (#1253)",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "A mod waiting on a TCP connection no longer freezes the whole window.",
+          "detail": "Saving it reloads in a moment instead of several seconds. (#1234)",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "Toasts show the whole message,",
+          "detail": "long errors included, and scroll if it doesn't fit. (#782, thanks @Danipulok)",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Keeping a peeked agent from another machine puts it in a space on that machine. (#1165, thanks @DeevsDeevs)",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "In the agents list, a sub-agent you kept as a pane shows its own \"done\", names keep an emoji at the start, and the rail marks the agent you're on. (#1004, #1141, #969, thanks @martintrifunov, @eatnows and @jaklimoff)",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "The command palette only offers themes that fit your light or dark window. (#1120, thanks @Fiyxxx)",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "A text field in a dialog keeps the keyboard when you come back to it. (#1089, thanks @darkwebber)",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "A repository kept as project/.bare is named after the project. (#1001, thanks @mfassaie)",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Agents start and show up under shells like nushell, and NixOS wrappers stay first on PATH. (#240, #686, thanks @gek0v)",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "Pasting an image or files into a terminal on another machine shows \"Sending\" while it's on the way.",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "After a mod reload, the app log says which of its tasks were cut off. (#1034, thanks @tjbtiller)",
+          "fixed": true,
+          "media": []
+        },
+        {
+          "headline": "",
+          "detail": "The status bar says \"1 agent\", and Split down has its own icon. (#982, #996, thanks @henrik and @nhat251)",
+          "fixed": true,
+          "media": []
+        }
+      ],
+      "spotlight": true
     }
   ]
 }
