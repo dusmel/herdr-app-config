@@ -1,0 +1,1 @@
+{ "place": "none", "title": "Pane hyperlinks", "link_handlers": [{ "kind": "url", "pattern": "^herdr-pane://" }] }

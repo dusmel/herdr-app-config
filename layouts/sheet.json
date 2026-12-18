@@ -1,6 +1,5 @@
 {
   "id": "root",
-  "title": "Sheet (new look)",
   "cloned_from": {
     "name": "main",
     "version": "0.1.21"
@@ -293,20 +292,22 @@
       "type": "column",
       "children": [
         {
+          "id": "tabs-row",
+          "type": "row",
           "children": [
             {
+              "id": "space-chip",
+              "type": "block",
               "content": {
                 "mod": "space-chip",
                 "props": {
                   "flat": true
                 }
               },
-              "hidden": true,
-              "id": "space-chip",
               "size": {
                 "px": 130
               },
-              "type": "block",
+              "hidden": true,
               "window_drag": true
             },
             {
@@ -315,17 +316,15 @@
               "content": {
                 "mod": "sheet-tabs"
               },
-              "window_drag": true,
               "size": {
                 "weight": 1
-              }
+              },
+              "window_drag": true
             }
           ],
-          "id": "tabs-row",
           "size": {
             "px": 40
-          },
-          "type": "row"
+          }
         },
         {
           "id": "work-body",
@@ -403,11 +402,11 @@
                           }
                         },
                         {
+                          "id": "atlas",
+                          "type": "block",
                           "content": {
                             "mod": "atlas-panel"
-                          },
-                          "id": "atlas",
-                          "type": "block"
+                          }
                         }
                       ],
                       "active": "files"
@@ -460,39 +459,43 @@
           }
         },
         {
+          "id": "status-row",
+          "type": "row",
           "children": [
             {
+              "id": "status",
+              "type": "block",
               "content": {
                 "mod": "my-status"
               },
-              "id": "status",
               "size": {
                 "weight": 1
-              },
-              "type": "block"
+              }
             },
             {
+              "id": "atlas-chip",
+              "type": "block",
               "content": {
                 "mod": "atlas-chip"
               },
-              "id": "atlas-chip",
               "size": {
                 "px": 0
-              },
-              "type": "block"
+              }
             }
           ],
-          "id": "status-row",
           "size": {
             "px": 28
-          },
-          "type": "row"
+          }
         }
       ],
       "resizable": false
     }
   ],
+  "title": "Sheet (new look)",
   "background": "chrome",
+  "colors": {
+    "chrome": "#11111b"
+  },
   "terminal_padding": [
     6,
     18
@@ -503,7 +506,7 @@
     -100
   ],
   "preview": "mods/sheet-tabs/preview.svg",
-  "colors": {
-    "chrome": "#11111b"
-  }
+  "link_handlers": [
+    "pane-hyperlink"
+  ]
 }
